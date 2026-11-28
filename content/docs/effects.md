@@ -306,6 +306,26 @@ The server validates the alias against a mirror of the client table and answers
 table remains the authority: a server newer than a client still gets the
 refusal from that client, which is exactly right.
 
+### Suppressing the vanilla low-health overlay
+
+**Client-local**, permission `vfx.screen`. Resources that draw their own medical
+or downed-state presentation can turn off Cyberpunk's built-in red low-health
+screen post-process without hiding the rest of the HUD:
+
+```lua
+permissions { "vfx.screen" }
+
+-- Disable the vanilla red low-health overlay
+assert(Open77.vfx.setLowHealthOverlay(false))
+
+-- Restore vanilla behaviour
+assert(Open77.vfx.setLowHealthOverlay(true))
+```
+
+Suppression claims are owned per resource. When a resource stops, reloads,
+errors, exits the world, or disconnects, Open77 automatically releases its
+claim and restores the vanilla overlay once no other resource holds one.
+
 ### Failure tokens
 
 | Token | Meaning |
@@ -314,6 +334,7 @@ refusal from that client, which is exactly right.
 | `permission_denied:players.screenfx` | server: same |
 | `unsupported_screen_effect` | the alias is not in the table |
 | `invalid_screen_effect` | not a string, empty, or longer than 64 bytes |
+| `invalid_enabled` | `setLowHealthOverlay` argument is not a boolean |
 | `invalid_strength` | not a finite number in `0..1` |
 | `invalid_duration` | not a finite number in `0..600` |
 | `effects_backend_unavailable` | a host without the native |

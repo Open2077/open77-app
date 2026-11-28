@@ -25,6 +25,8 @@ player, changing the DOM from Lua and borrowing the keyboard and mouse. Start wi
 | `hotReload` | `false` | reload when one of its files changes on disk |
 | `models` | | `{ name = { field = value, ... } }`: the data models the RML binds with `data-model` |
 | `events` | | `{ name = { "event", ... } }`: the `data-event-*` callbacks a model may call |
+| `cursor` | `"default"` | document cursor while focused (`nil`/`"default"`, `false`/`"none"`, builtin shape, named cursor or inline table); see [custom cursors](#custom-cursors) |
+| `cursors` | | `{ [name] = spec, ... }`: up to 32 named cursors for `ui:setCursor(name)` and RCSS `cursor: <name>;` |
 | `projection` | | tilt the whole document, see [3D HUDs](native-ui-3d.md) |
 
 ```lua
@@ -185,6 +187,8 @@ Selectors are RCSS selectors (`#id`, `.class`, `div > span`, `:first-child`...) 
 | `ui:insert(sel, rml, position?)` | RML at `"end"` (default), `"start"`, `"before"` or `"after"` the target |
 | `ui:remove(sel, exit?, onDone?)` | remove, optionally animating out first (see [motion](native-ui-motion.md)) |
 | `ui:stylesheet(name, rcss \| nil)` | a named RCSS layer over the document's sheets; see [themes](native-ui-effects.md#themes-at-runtime) |
+| `ui:setCursor(spec)` | set this document's cursor while focused (`ui:batch`-compatible); see [custom cursors](#custom-cursors) |
+| `ui:defineCursor(name, spec \| nil)` | register or remove a named cursor usable via `ui:setCursor(name)` or RCSS `cursor: <name>;` (`ui:batch`-compatible) |
 | `ui:batch(fn)` | every call inside `fn` is submitted together (no `Wait` inside) |
 
 ```lua
@@ -255,6 +259,76 @@ message `focus_unavailable`; retry when that page lets go. When the input leaves
 | `taken` | another surface took it; `detail.by` names its resource |
 | `released` | `ui:blur()`, `ui:hide()` or the document was destroyed |
 | `suspended` | the game window was deactivated; the focus returns by itself when it is in front again |
+
+### Custom cursors
+
+A document controls its pointer cursor while focused via `Open77.ui.create({ cursor, cursors })`,
+`ui:setCursor(spec)` and `ui:defineCursor(name, spec | nil)`. Both methods are `ui:batch`-compatible.
+
+```lua
+local menu = assert(Open77.ui.create({
+    document = "ui/shop.rml",
+    layer = "menu",
+    cursor = "default", -- RCSS-driven (switches on hover via `cursor: <name>;`)
+    cursors = {
+        reticle = {
+            image = "ui/cursors/reticle.png",
+            width = 32, height = 32, unit = "dp",
+            hotspot = { 16, 16 },
+            color = "#22d8e2", opacity = 0.9, rotate = 0,
+        },
+        diamond = {
+            path = "M12 2 L22 12 L12 22 L2 12 Z",
+            viewBox = "0 0 24 24", width = 24,
+            fill = "#ffffff", stroke = "#05070b", strokeWidth = 1.5,
+            hotspot = { x = 12, y = 12 },
+        },
+    },
+}))
+
+menu:defineCursor("ring", {
+    rml = '<shape type="circle" style="width:18dp;height:18dp;stroke:#22d8e2;stroke-width:2dp;"/>',
+    width = 18, height = 18, hotspot = { 9, 9 },
+})
+menu:setCursor("reticle")      -- lock the document to a named cursor
+menu:setCursor(nil)            -- return to RCSS-driven hover selection
+menu:defineCursor("ring", nil) -- remove a named cursor
+```
+
+In `"default"` mode (`nil`, `"default"`, `"css"` or `"auto"`), RCSS `cursor: <name>;` switches
+directly on the render thread when hovering an element. Names may be any builtin shape, `"none"`,
+or any custom name registered on the document (up to 32 names per document, matching
+`^[a-z0-9_-]{1,32}$`).
+
+| `spec` value | Effect |
+|---|---|
+| `nil`, `"default"`, `"css"`, `"auto"` | RCSS-driven cursor selection (defaults to `arrow` where no RCSS cursor applies) |
+| `false`, `"none"`, `"hidden"`, `"hide"` | Hide the cursor while this document owns pointer focus |
+| Builtin shape string | Lock to one of 13 built-in vector glyphs (case-insensitive, CSS keyword aliases accepted): `arrow`, `hand` (`pointer`), `text` (`ibeam`, `vertical-text`), `move` (`all-scroll`, `resize-all`), `resize-ns` (`ns-resize`, `n-resize`, `s-resize`, `row-resize`), `resize-ew` (`ew-resize`, `e-resize`, `w-resize`, `col-resize`), `resize-nesw` (`nesw-resize`, `ne-resize`, `sw-resize`), `resize-nwse` (`nwse-resize`, `nw-resize`, `se-resize`), `not-allowed` (`no-drop`), `crosshair`, `grab`, `grabbing`, `wait` |
+| Named cursor string | Lock to a custom cursor registered with `cursors` or `ui:defineCursor` (`^[a-z0-9_-]{1,32}$`) |
+| Inline table | Render a custom `image`, vector `path`, or `rml` cursor (see below) |
+
+An inline cursor table must provide **exactly one** source field:
+
+| Field | Range / format | Default | Meaning |
+|---|---|---|---|
+| `image` | file declared in `files`, `nui://` (own resource or `nui://open77/`), or `data:` URL | — | Raster cursor (PNG, JPEG, BMP, GIF, TIFF, TGA); supports `color` tint |
+| `path` | SVG path string (<= 16 KiB) | — | Vector cursor; supports `viewBox`, `fill`, `stroke`, `strokeWidth` (`0..64`) |
+| `rml` | inline RML string (<= 4096 bytes) | — | Mounted inside a sandboxed cursor container |
+| `width`, `height` | finite `1..512` | `24` | Cursor size; supplying one copies the other |
+| `unit` | `"dp"` or `"px"` | `"dp"` | Length unit (`dp` scales with display DPI) |
+| `hotspot` | `{ x, y }` or `{ xVal, yVal }`, ±1024 | `{ 0, 0 }` | Pointer tip offset (`hotspotX` / `hotspotY` also accepted) |
+| `opacity` | `0..1` | `1` | Cursor opacity |
+| `rotate` | finite degrees, ±36000 | `0` | Clockwise rotation around the cursor |
+
+Invalid specs return `false, reason` (or `nil, reason` on `create`): `invalid_cursor_spec`,
+`invalid_cursor_name`, `invalid_cursor_size`, `invalid_cursor_hotspot`, `cursor_rml_too_large`,
+`cursor_limit` (> 32 named cursors). Render-side image errors (`invalid_cursor_image`,
+`cursor_image_cross_root`) arrive through `ui:onEvent("error", fn)`.
+
+NativeUI honors `Open77.cursor.hide()` while focused and publishes its drawn cursor style
+(including `"custom"` for custom cursors) through `Open77.cursor.state()` without adding any
+synthetic entry to `hiddenBy`. See [WebUI cursor](webui-cursor.md).
 
 ## Images and fonts
 

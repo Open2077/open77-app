@@ -4,7 +4,7 @@
   "sourcePath": "wiki",
   "syncedAt": "2026-09-24T12:33:14.568Z",
   "guides": 115,
-  "apiEntries": 1814,
+  "apiEntries": 1821,
   "files": [
     {
       "source": "wiki/pause-menu.md",
@@ -456,8 +456,8 @@
       "target": "content/docs/effects.md",
       "slug": "effects",
       "title": "Visual and audio effects",
-      "bytes": 56097,
-      "sha256": "9e310029c8f07078392496197b411a54f0dc4c5eafbf3137c625ae56dce5b0e5",
+      "bytes": 56866,
+      "sha256": "3bcda37e458505fc6081dc881d346c7427c5b80c6d0b738dfc5494287bc0b0f2",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "f4ebae4059c6e6343ab8c73cef07aef1c610f2cb706625f319c26254d52b364d"
@@ -1071,8 +1071,8 @@
       "target": "content/docs/polyzone.md",
       "slug": "polyzone",
       "title": "PolyZone",
-      "bytes": 13016,
-      "sha256": "4d5a4ee3e0340683a85fd6aff2f3af8a82c1ee424d58fd40f48e4d3328fd0d10",
+      "bytes": 13336,
+      "sha256": "864264ea6fe4850bf622f4c08f7e16cbf068c55627b19e6054c6f828f9517c19",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "c3afcfa3a68c296efc7c28f61c76215bcbf26e58fbc3fb9e1b4f8cd7ddfcacc1"
@@ -1097,8 +1097,8 @@
       "target": "content/docs/props.md",
       "slug": "props",
       "title": "Server-owned world props",
-      "bytes": 44397,
-      "sha256": "cfa5ffa9dd083d108f664bf28b395ee2a1ea07d5b89ffc1e3718c23c64a88906",
+      "bytes": 47695,
+      "sha256": "82c8cce0ebd90d233fb34880945cf70c927c3ad43a44f88a0a0c3647af991eeb",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "873fb103dc149227b7aed7587dd49f6c8f2d1eba00a868982a7858180abaf4dd",
@@ -1184,8 +1184,8 @@
       "target": "content/docs/screen-picking.md",
       "slug": "screen-picking",
       "title": "Screen picking and cursor utilities",
-      "bytes": 8270,
-      "sha256": "e480b746fe1a3d601fbd0dd25bdd46c5294409335e2e1db7323be7280b46951b",
+      "bytes": 9079,
+      "sha256": "b96f3f14da402a8f440a474e25bbc0c5bbdedd99b711d767459d063b991c7836",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "839a47303e9fe7f5dee01ac73235dd922f801b0db50105faeef7387b580b1364"
@@ -1233,8 +1233,8 @@
       "target": "content/docs/server-api.md",
       "slug": "server-api",
       "title": "Complete server Lua API",
-      "bytes": 223484,
-      "sha256": "124348843399e4021df4abe29202f69f1dc9bac5f1e835a268420b258b911049",
+      "bytes": 224036,
+      "sha256": "712bd4dbd4bd4234403b2f83814ad9f412d160b57a1629bab503e4e3d3284a24",
       "siteEditorial": {
         "redisAmendment": {
           "sourceRevision": "756a33bdc3777caa5a4cbb062d0bf2322513d53f",
@@ -1361,8 +1361,8 @@
       "target": "content/docs/state-bags.md",
       "slug": "state-bags",
       "title": "Replicated state bags",
-      "bytes": 20895,
-      "sha256": "acabd68342d22a85242944859e3295b8f47754d78f4b8dc96453dee30377d196",
+      "bytes": 21339,
+      "sha256": "a3e34d227395d2e4cff19cd9045066527e51dbe527635ca75f8e2d1c0783548b",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "ed562c7f79cb6b2998028abd608275bbb0092aedea50979f5f95e75cefcdb35a"
@@ -1653,8 +1653,8 @@
       "target": "content/docs/world-queries.md",
       "slug": "world-queries",
       "title": "World queries: raycast, ground height, objects around the player, entity axes, district",
-      "bytes": 26630,
-      "sha256": "b759d53db62746ab9d52f9ad0862b16c9024381ac6f189b6f389b705bb320271",
+      "bytes": 27914,
+      "sha256": "3acf004535fe111c50232ecb42b6ee995ff043c64e9c89784506f482da547741",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "08e0e71b9eeb896d468fe696d52ce149000e4011e35c2d5987647fb265bbfee6",
@@ -1704,9 +1704,9 @@
     {
       "source": "wiki/data/api.json",
       "target": "content/api/api.json",
-      "entries": 1814,
-      "bytes": 2660966,
-      "sha256": "1eaeac03801a6c2a5d1a68247694abf8dfb38d0784e04d18bb8f92d1a88c505f",
+      "entries": 1821,
+      "bytes": 2677390,
+      "sha256": "9012ce8adcdea88dca4aebcebc88a9d6e95727d9f94d3e6c1c2eab73d974cf7f",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "a2ab1237881a8ac872f3f2963eefbf77906b06d73256e24e3696c9fdc95bdda6",
@@ -1744,8 +1744,8 @@
       "source": "wiki/data/permissions.json",
       "target": "content/api/permissions.json",
       "entries": 180,
-      "bytes": 161708,
-      "sha256": "a5d6fbdb034e3b752fbe9631552a2575d273c38c71f6e3a0f9e1560eb22f6303",
+      "bytes": 161747,
+      "sha256": "79552f873a4ac7d7ce17bad189edaf257910ca1bd4d603da6ac6a63ce3b9ac5f",
       "siteAmendment": {
         "0": "V",
         "1": "e",
@@ -1948,8 +1948,8 @@
       "source": "wiki/data/releases.json",
       "target": "content\\api/releases.json",
       "entries": 83,
-      "bytes": 7243,
-      "sha256": "1157e2372564b6bbec13a1d5f5069e820a443330e5807f9fb8c161f994601433",
+      "bytes": 9814,
+      "sha256": "d034c1ba022660bfab378c27a623a36f3a260874d2f7860d5e4999e74d641ab7",
       "siteEditorial": {
         "stable156Amendment": {
           "owner": "website",
@@ -2015,14 +2015,14 @@
     {
       "source": "wiki/data/schemas/manifest.schema.json",
       "target": "content\\api/schemas/manifest.schema.json",
-      "bytes": 4078,
-      "sha256": "0bff9a707301a4c8745991a893b4ecc67ab93941152ef0c0e3c37d8e32a90966"
+      "bytes": 5590,
+      "sha256": "3ebc2838dc053d0595838b461de0c7dec57630bb2c453117477a90ef34ade8f8"
     },
     {
       "source": "wiki/data/schemas/server-config.schema.json",
       "target": "content\\api/schemas/server-config.schema.json",
-      "bytes": 26685,
-      "sha256": "df644b0808dfc185f2676a05d3c8a41d78688696cf7bd4a9a1e1d0046413ee4f",
+      "bytes": 32772,
+      "sha256": "409860b6f1f6570be240d5c80ebf2cb92224ca420c82171d00bfcc868d28fcbc",
       "integrityCorrection": "Checksum reconciled with the tracked site snapshot; content unchanged by editorial review.",
       "siteAmendment": "Vendored from open77-base 36772b3b88404ffa9467bb2d06fcf1abd47568d9 (adds the combat section); keeps database.connectionStringEnvironmentVariable, which the server accepts but that revision's schema file omits."
     },
@@ -2039,8 +2039,8 @@
       "source": "docs/generated/npc-records-2.31.csv",
       "target": "public/data/npc-records-2.31.csv",
       "records": 6668,
-      "bytes": 3348337,
-      "sha256": "eccd1ad5c2e4cb33ab370fcc1737f465f82f997f08d256edb22ff0135b665121"
+      "bytes": 3341668,
+      "sha256": "bf3efbd34211ea87e01d55678c6cf46924f6e5cae96bbf0322662270d9c8af94"
     },
     {
       "source": "docs/generated/npc-records-2.31.csv",
@@ -2174,8 +2174,8 @@
       "source": "wiki/gizmos.md",
       "slug": "gizmos",
       "title": "Entity gizmos (client Lua)",
-      "bytes": 21319,
-      "sha256": "c0ca0b6856fe38d6839e0a197a44c45a1524dcfa07efa9ebd29eab4c055dd318",
+      "bytes": 21424,
+      "sha256": "8b3a9ff90f7c6280db5f273bdd75177c8cf0a3a643ea5fd02df164a2bbc496ad",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "33a20d3280ca59495ff8e7c84c06fd1ff2759c069f10b70592d64a6ec14082fd"
@@ -2308,9 +2308,9 @@
       "source": "wiki/rtti.md",
       "target": "content/docs/rtti.md",
       "slug": "rtti",
-      "title": "RTTI calls and hooks",
-      "bytes": 13853,
-      "sha256": "34ba34f2b524cd1e3fb6056274c78e2377f26312b9baf325413922d98b214afd",
+      "title": "RTTI calls, objects, structs, properties and hooks",
+      "bytes": 23543,
+      "sha256": "7df29ab58edb86045e65de3a1a747f8be876ada19bd881f8a163d802bfa4c276",
       "sourceRevision": "116abc12c473c48767ce0a45ba0c9b1af4b22505",
       "sourceSyncedAt": "2026-10-09T10:22:49.946Z",
       "siteEditorial": {

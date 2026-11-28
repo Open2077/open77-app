@@ -20,8 +20,11 @@ must have the asset and its dependencies in mounted archives.
   Their `kind` must be `"prop"`. Decorative static entities are supported;
   arbitrary gameplay templates and physics component families remain experimental.
 - `scale` changes mesh visuals, not authored collision dimensions.
-- Attached props use non-blocking projection. Use `collision = false` for raw
-  decorations that must remain non-solid after detachment.
+- Attached props use non-blocking projection. Local or detached props with
+  `collision = false` or `physics = "none"` select the visual-only `_attached.ent`
+  host for curated aliases (or fall back to `ToggleCollision(false)` and disable
+  `entSimpleColliderComponent` on raw `.ent` hosts), so non-solid ghost props do
+  not block `Static` raycasts.
 - Existing aliases and registered models retain their authored host routing.
   Catalogue collision varies by model; inspect `prop.catalog` and the asset.
 - Props, lights and effects retain their existing streaming, bucket, ownership
@@ -95,12 +98,14 @@ local id, reason = Open77.props.create({
 |---|---|---|---|
 | `model` | string | required | Curated alias, registered resource model, or raw `.mesh` / `.ent` depot path; at most 256 bytes. Raw paths require Stable 156. |
 | `position` | `{ x, y, z }` | required | World position in metres. Non-finite values, or any axis past ±1,000,000, give `invalid_position`. |
-| `yaw` | number | `0` | Heading in degrees. Pitch and roll are not exposed. |
+| `yaw` | number | `0` | Heading in degrees around +Z. Combined with `pitch` and `roll` using canonical REDengine intrinsic Z-X-Y Euler order: `Qz(yaw) * Qx(pitch) * Qy(roll)`. |
+| `pitch` | number | `0` | Pitch in degrees around local +X (intrinsic Z-X-Y). |
+| `roll` | number | `0` | Roll in degrees around local +Y (intrinsic Z-X-Y). |
 | `scale` | `{ x, y, z }` | `{1,1,1}` | Each axis 0.01–100; visual scale does not rescale authored collision. |
 | `appearance` | string | `""` | Template appearance name, at most 128 bytes. Empty means the template's default. |
 | `bucket` | integer | `0` | Routing bucket. A player only ever sees props in their own bucket. |
-| `physics` | string | `"static"` | `static`, `kinematic`, `dynamic` or `none`; does not create a replicated physics simulation. Behavior depends on the authored components. |
-| `collision` | boolean | `true` | Depends on the asset. Raw decorations support non-solid projection with `false`; attached props are non-blocking. |
+| `physics` | string | `"static"` | `static`, `kinematic`, `dynamic` or `none`; does not create a replicated physics simulation. `none` selects a non-solid visual host alongside `collision = false`. |
+| `collision` | boolean | `true` | Depends on the asset. `false` (or `physics = "none"`) selects a visual-only `_attached.ent` host for curated aliases (or `ToggleCollision(false)` fallback) so the prop does not block `Static` raycasts; attached props are non-blocking. |
 | `visible` | boolean | `true` | `false` keeps the registry entry and hides the object. |
 | `kind` | string | `"prop"` | `prop`, `light` or `effect`. See [Lights](#lights) and [Effects in this registry](#effects-in-this-registry). |
 | `light` | table | — | Accepted only when `kind == "light"`; supplying it for any other kind is rejected. See [Lights](#lights). |
@@ -315,23 +320,19 @@ resource needs to replay anything.
 
 ```lua
 Open77.props.update(id, { appearance = "worn", collision = false, visible = true })
-Open77.props.setTransform(id, { position = { x = -1442.2, y = 127.4, z = 18.0 }, yaw = 45.0 })
+Open77.props.setTransform(id, { position = { x = -1442.2, y = 127.4, z = 18.0 }, yaw = 45.0, pitch = 10.0, roll = 0.0 })
 Open77.props.setBucket(id, 12)
 Open77.props.remove(id)
 ```
 
 `update` patches `appearance`, `physics`, `collision`, `visible`, `bucket`, `light`,
-`streamingRadius`, `streamingHysteresis` and `ttlMs`. It is sparse: fields you do not name are
+`streamingRadius`, `streamingHysteresis` and `ttlMs` (plus `yaw`, `pitch` and `roll` on client local props). It is sparse: fields you do not name are
 left alone. Passing `ttlMs = 0` clears an expiry that was already set, which is how you cancel a
 TTL without recreating the prop.
 
 **`model` and `kind` are immutable.** Remove the prop and create a replacement to change either field; the replacement receives a new ID. Change scale with `setTransform`.
 
-**One of these mutations is cheap and the rest are not.** Position and yaw are the one change the
-engine will take on a live entity, so moving a prop is a transform write with no respawn and no
-visible pop. Scale, and any light parameter the render proxy only reads when it is built, respawn
-the entity behind the same ID — the API does that rather than accepting the patch and quietly
-rendering nothing.
+**One of these mutations is cheap and the rest are not.** Position and 3-axis orientation (`yaw`, `pitch`, `roll` in degrees, intrinsic Z-X-Y: `Qz(yaw) * Qx(pitch) * Qy(roll)`) are mutated directly on the live entity, so moving or rotating a prop is an in-place transform write with zero respawn and no visible pop. Omitting `pitch` or `roll` in `setTransform` preserves the prop's existing value on that axis. Scale, and any light parameter the render proxy only reads when it is built, respawn the entity behind the same ID — the API does that rather than accepting the patch and quietly rendering nothing.
 
 `setBucket` moves visibility scope, and it is not a removal: the next interest pass sees the
 mismatch and hands every viewer that lost the prop an explicit stream-out, while every player in
@@ -494,7 +495,7 @@ Open77.props.clear() -- only this resource's props
 ```
 
 A snapshot carries `id`, `revision`, `resource`, `kind`, `model`, `appearance`, `position`,
-`yaw`, `scale`, `bucket`, `physics`, `collision`, `visible`, `streamingRadius` and
+`yaw`, `pitch`, `roll`, `scale`, `bucket`, `physics`, `collision`, `visible`, `streamingRadius` and
 `streamingHysteresis`; a light also carries its `light` table, and a prop with a TTL carries its
 expiry. `revision` is monotonic and is what a projection compares against — it is not a
 timestamp, and the counter is shared across the registry, so it orders changes rather than
@@ -566,7 +567,7 @@ Every method requires `world.props`.
 |---|---|---|
 | `Open77.props.create` | `(definition)` | Prop ID as a decimal string, or `nil, reason`. |
 | `Open77.props.update` | `(id, patch)` | `boolean, reason?` |
-| `Open77.props.setTransform` | `(id, { position?, yaw?, scale? })` | `boolean, reason?` |
+| `Open77.props.setTransform` | `(id, { position?, yaw?, pitch?, roll?, scale? })` | `boolean, reason?` — rotates in place with zero respawn; omitted `pitch`/`roll` keep existing values. |
 | `Open77.props.setBucket` | `(id, bucket)` | `boolean, reason?` |
 | `Open77.props.attach` | `(id, { kind, id }, { offset?, yaw?, trackYaw?, detachOnDeath?, followBucket? })` | `boolean, reason?` — the prop follows the target. See [Attachment](#attachment). |
 | `Open77.props.detach` | `(id)` | `boolean, reason?` — stops the follow and leaves the prop where it stands. Succeeds on a prop that was not attached. |
@@ -648,12 +649,50 @@ local ghost, reason = Open77.props.create({
     model     = "crate.small",
     position  = { x = -1442.2, y = 127.4, z = 18.0 },
     yaw       = 0.0,
+    pitch     = 0.0,
+    roll      = 0.0,
     collision = false,
 })
 
 assert(ghost, reason)
+Open77.props.setTransform(ghost, { position = { x = -1442.2, y = 127.4, z = 18.0 }, yaw = 45.0, pitch = 15.0 })
+
+-- Inspect loaded mesh bounds (works for caller-owned local props and server-projected props):
+local b, bReason = Open77.props.bounds(ghost)
+if b then
+    print(("size %.2f x %.2f x %.2f (%s)"):format(b.size.x, b.size.y, b.size.z, b.source))
+end
+
 Open77.props.remove(ghost)
 ```
+
+Local props created with `collision = false` or `physics = "none"` select the visual-only
+`_attached.ent` host for curated aliases (or fall back to `ToggleCollision(false)` and disable
+`entSimpleColliderComponent` on raw `.ent` hosts), so placement ghosts do not block `Static`
+raycasts.
+
+### Mesh bounds (`Open77.props.bounds`)
+
+`Open77.props.bounds(propId)` (client, requires `world.props`) reads loaded `CMesh::boundingBox`,
+`visualScale` and component `localTransform` on the game thread and returns:
+
+```lua
+{
+    min      = { x, y, z }, -- local-space AABB minimum (metres)
+    max      = { x, y, z }, -- local-space AABB maximum (metres)
+    size     = { x, y, z }, -- max - min
+    center   = { x, y, z }, -- local-space AABB centre
+    worldMin = { x, y, z }, -- world-space AABB minimum after position and orientation
+    worldMax = { x, y, z }, -- world-space AABB maximum after position and orientation
+    source   = "loaded_mesh_bounds",
+}
+```
+
+It resolves caller-owned local props first, then server-projected props by decimal-string ID.
+Returns `nil, reason` with `permission_denied:world.props`, `props_backend_unavailable`,
+`invalid_prop_id`, `prop_not_found`, `prop_not_ready` (still streaming/attaching) or
+`bounds_unavailable`. Projected props can also be queried through
+`Open77.world.entityGeometry({ kind = "prop", id = propId })` (`world.query`).
 
 ```lua
 -- Your own local props, with what the renderer actually did with each.
@@ -710,8 +749,10 @@ projected once when its record arrives rather than polled. Its server half regis
 commands below with `RegisterCommand`, exactly as `open77_loot` does.
 
 ```text
-prop.create furniture.chair.metal -1440.0 130.0 18.0 90 0
-prop.here crate.small
+prop.create furniture.chair.metal -1440.0 130.0 18.0 90 0 0 0
+prop.here crate.small 45 10 0
+prop.move 1 -1440.0 130.0 18.5 90 15 0
+prop.rotate 1 90 15 -5
 prop.list 0
 prop.near 25
 prop.remove 1
@@ -723,8 +764,10 @@ Type these into the developer terminal opened with `²` in Cyberpunk.
 
 | Command | Form | Access |
 |---|---|---|
-| `prop.create` | `<model> <x> <y> <z> [yaw] [bucket]` | restricted — `command.prop.create` |
-| `prop.here` | `<model> [yaw]` — at the caller's own position and bucket | restricted — `command.prop.here` |
+| `prop.create` | `<model> <x> <y> <z> [yaw] [bucket] [pitch] [roll]` | restricted — `command.prop.create` |
+| `prop.here` | `<model> [yaw] [pitch] [roll]` — at the caller's own position and bucket | restricted — `command.prop.here` |
+| `prop.move` | `<id> <x> <y> <z> [yaw] [pitch] [roll]` — moves and rotates in place | restricted — `command.prop.move` |
+| `prop.rotate` | `<id> <yaw> [pitch] [roll]` — rotates in place without moving | restricted — `command.prop.rotate` |
 | `prop.list` | `[bucket]` | public |
 | `prop.near` | `[radius]` — sorted by distance, caller's bucket only | public |
 | `prop.remove` | `<id>` | restricted — `command.prop.remove` |
@@ -751,9 +794,9 @@ The contract, measured against a real server-process restart:
 - **Off (the default) costs nothing**: no database conversation is ever opened, one log line at
   boot says so, and behaviour is exactly the in-memory contract above.
 - **On**, every prop created by the resource's commands is written through — model, kind,
-  position, yaw, bucket, and a light's full parameter table. A restart recreates them with the
-  same transforms; `prop.move` and `light.toggle` update the saved row; a carried prop is saved
-  once, where the carry ends.
+  position, yaw, bucket, a light's full parameter table, and non-zero `pitch`/`roll` in `extra_json`.
+  A restart recreates them with the same transforms; `prop.move`, `prop.rotate` and `light.toggle`
+  update the saved row; a carried prop is saved once, where the carry ends.
 - **Deletion is durable**: `prop.remove` deletes the prop's row, `prop.clear` empties the saved
   scene. A removed prop does not resurrect at the next boot. Flipping the tunable off deletes
   nothing already saved — switching back on resumes where you left off.
@@ -793,4 +836,4 @@ stays inert. The table is `open77_props_persisted`, created on first use.
   as a promise.
 - A light prop carries the geometry of the entity its host was cloned from, so it is not
   invisible. A lightless donor with a spawnable root would fix that.
-- Standalone props are placed with a yaw. Attachments additionally expose local pitch and roll.
+- Standalone props rotate in canonical REDengine intrinsic Z-X-Y Euler order (`Qz(yaw) * Qx(pitch) * Qy(roll)` in degrees). Attachments additionally expose local slot offset and rotation.

@@ -89,6 +89,13 @@ to a call are never modified.
 Each request function has `.await` with the same arguments minus the callback, for example
 `Open77.http.get.await(url, options?)`.
 
+> **Callable tables:** `Open77.http.request` and every verb helper (`get`, `post`, `put`, `patch`,
+> `delete`, `head`, `options`, `upload`, `download`) are **callable tables**
+> (`setmetatable({ await = ... }, { __call = ... })`) so both `Open77.http.request(...)` and
+> `Open77.http.request.await(...)` work. Consequently `type(Open77.http.request)` is `"table"`, not
+> `"function"` — check `Open77.http and Open77.http.request ~= nil` rather than
+> `type(Open77.http.request) == "function"`.
+
 ## Request options
 
 | Option | Type | Description |

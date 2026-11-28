@@ -74,6 +74,10 @@ the same at 1440p and 4K. `px` stays physical. Percentages, `em` and `vw`/`vh` w
   (`data-if` in a template).
 - An `image()` decorator does not tile cleanly: do not use it for repeating patterns.
 - `fx(chamfer ...)` with a fill alpha of `0` falls back to the default fill: use `0.01`.
+- `cursor: <name>;` supports `none`, all 13 built-in shapes (and CSS aliases such as `pointer`,
+  `ibeam`, `all-scroll`, `ns-resize`, `crosshair`, `grab`, `grabbing`, `wait`), and any custom name
+  defined on the document via `cursors` or `ui:defineCursor`; see
+  [custom cursors](native-ui-documents.md#custom-cursors).
 
 ## Assets
 

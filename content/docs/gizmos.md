@@ -156,9 +156,10 @@ authority model change during an edit, writes/commit fail with
 reactivate after inspecting the new capabilities; a stale handle never retains
 the former ability to commit locally.
 
-Current native adapters provide XYZ translation; puppets, players and managed
-props support yaw rotation only. Vehicle and generic non-puppet root transforms
-can use quaternion rotation. Arbitrary native entity scaling is not exposed as
+Current native adapters provide XYZ translation; puppets and players support yaw
+rotation only (`rotate = {x=false, y=false, z=true}`). Managed props (`prop` and
+`localProp`), vehicles and generic non-puppet root transforms support full 3-axis
+rotation (`rotate = {x=true, y=true, z=true}`). Arbitrary native entity scaling is not exposed as
 a working capability: REDengine render proxies and physics do not share a safe
 live scale setter. Virtual targets support all three scale axes and uniform
 scale, letting an author connect the result to their own rebuild/resize API.

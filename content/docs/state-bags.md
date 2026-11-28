@@ -119,6 +119,11 @@ permission "state.write"
 sugar has no return channel, so it **raises**: a write that silently disappeared would be
 far harder to find than one that says so at the line that is wrong.
 
+Clearing a single key (`bag:set("fuel", nil)` or `bag:clear("fuel")`) is **idempotent**:
+clearing a key that was never set (including on a bag that has not been written to yet)
+returns `true` as a no-op rather than failing with `unknown_bag`. Only `bag:clear()` with
+no key returns `unknown_bag` when the bag itself does not exist.
+
 ### Values
 
 Anything JSON can carry: strings, numbers, booleans, and nested tables of them. Functions,
@@ -315,7 +320,7 @@ server log, once per window, so the failure is attributable.
 | `bag_key_limit` | A 65th key. |
 | `bag_byte_limit` | Over 16 KiB in one bag, or 8 MiB across the server. |
 | `bag_limit` | An 8 193rd bag. |
-| `unknown_bag` | Clearing a key or a bag that does not exist. |
+| `unknown_bag` | Destroying a whole bag (`bag:clear()`) that does not exist. Clearing a single unset key via `bag:set(key, nil)` or `bag:clear(key)` is an idempotent no-op. |
 | `permission_denied:state.write` | Writing without the manifest permission. |
 | `requires_server_arbitration` | `set`/`clear` called on the client. |
 | `not_requestable` | A client asked for a key no resource opted in. |

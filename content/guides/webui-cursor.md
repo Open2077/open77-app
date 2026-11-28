@@ -48,6 +48,7 @@ page is the same as `page:setCursor("none")`.
 | `none` | Nothing. The page draws its own cursor. |
 | `css` | The shape of the page's CSS `cursor` under the pointer: `pointer` draws the hand, `text` the I-beam, `cursor: none` hides it. |
 | `arrow`, `hand`, `text`, `move`, `resize-ns`, `resize-ew`, `resize-nesw`, `resize-nwse`, `not-allowed` | That shape, whatever the page's CSS says. |
+| `custom` | Custom cursor style (reported in `Open77.cursor.state().drawn` for custom NativeUI/WebUI cursors and accepted by `page:setCursor`). |
 
 Style names are case-insensitive. The CSS keywords for the same shapes are accepted as aliases,
 for example `pointer`, `ns-resize`, `ew-resize`, `grab` and `all-scroll`. `hidden` is an alias of
@@ -93,16 +94,16 @@ Returns the page's style under its canonical name (`page:setCursor("pointer")` r
 
 | Function | Returns | Notes |
 | --- | --- | --- |
-| `Open77.cursor.hide()` | `true` or `false, reason` | Draws no Open77 cursor on any page while this resource holds the claim. Requires `webui.cursor`. |
+| `Open77.cursor.hide()` | `true` or `false, reason` | Draws no Open77 cursor on any WebUI page, NativeUI document or editor while this resource holds the claim. Requires `webui.cursor`. |
 | `Open77.cursor.show()` | `true` or `false, reason` | Releases this resource's claim. Claims held by other resources still apply. |
 | `Open77.cursor.setVisible(visible)` | `true` or `false, reason` | `hide` and `show` with a boolean. |
-| `Open77.cursor.isVisible()` | `boolean` | Whether Open77 drew a cursor on the last frame. |
-| `Open77.cursor.isCaptured()` | `boolean, owner` | Whether a page or editor owns the pointer, and the owning resource. |
+| `Open77.cursor.isVisible()` | `boolean` | Whether Open77 drew a cursor on the last frame (software or NativeUI). |
+| `Open77.cursor.isCaptured()` | `boolean, owner` | Whether a page, NativeUI document or editor owns the pointer, and the owning resource. |
 | `Open77.cursor.getPosition()` | `x, y, width, height` or `nil, reason` | The pointer in viewport pixels. `nil, "no_pointer"` when nothing owns it. |
 | `Open77.cursor.setPosition(x, y[, normalized])` | `true` or `false, reason` | Moves the pointer, in viewport pixels or `0..1` with `normalized = true`, and sends the page a `mousemove`. |
 | `Open77.cursor.center()` | `true` or `false, reason` | Same as `setPosition(0.5, 0.5, true)`. |
 | `Open77.cursor.state()` | `table` | Everything below in one read. |
-| `Open77.cursor.styles()` | `string[]` | Every style name. |
+| `Open77.cursor.styles()` | `string[]` | Every style name (13 total, including `"custom"`). |
 
 `page:setCursor("none")` hides the cursor for one page. `Open77.cursor.hide()` hides it for every
 page, including other resources' menus, which is why it needs the `webui.cursor` permission:
@@ -130,9 +131,9 @@ Only the resource that owns the capture may move the pointer. `setPosition` and 
 {
   captured = true,          -- a page or editor owns the pointer
   visible = true,           -- Open77 drew a cursor on the last frame
-  drawn = "hand",           -- the shape drawn, "none" when nothing is drawn
+  drawn = "hand",           -- the shape drawn ("custom" for custom cursors, "none" when nothing)
   hidden = false,           -- a resource holds Open77.cursor.hide()
-  hiddenBy = {},            -- the resources holding it
+  hiddenBy = {},            -- only resources holding Open77.cursor.hide() (NativeUI uses an internal override)
   owner = "my_menu",        -- the resource that owns the pointer
   surface = 12,             -- its page
   pageStyle = "css",        -- that page's style
@@ -191,6 +192,8 @@ character keeps moving until the key is released. Nothing is required in a resou
 
 ## Related
 
+- [NativeUI custom cursors](/docs/native-ui-documents#custom-cursors): built-in shapes, named RCSS
+  hover cursors, and inline image/path/RML cursors for NativeUI documents.
 - [WebUI keyboard input](/docs/webui-input): consume Escape and navigation keys while gameplay
   keeps movement and mouse look.
 - [Key bindings](/docs/keybindings): register rebindable actions.

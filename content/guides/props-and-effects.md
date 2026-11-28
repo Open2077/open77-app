@@ -73,12 +73,14 @@ Everything else has a default:
 |---|---|---|---|
 | `model` | string | required | A curated alias, or a raw `.mesh` depot path. See [Models](#models). |
 | `position` | `{ x, y, z }` | required | Metres. `z` is the **ground height**; see below. |
-| `yaw` | number | `0` | Heading in degrees. Pitch and roll are not exposed. |
+| `yaw` | number | `0` | Heading in degrees around +Z (intrinsic Z-X-Y: `Qz(yaw) * Qx(pitch) * Qy(roll)`). |
+| `pitch` | number | `0` | Pitch in degrees around local +X (intrinsic Z-X-Y). |
+| `roll` | number | `0` | Roll in degrees around local +Y (intrinsic Z-X-Y). |
 | `scale` | number or `{ x, y, z }` | `1` | A single number scales all three axes. |
 | `kind` | string | `"prop"` | `prop`, `light` or `effect`. Passing a `light` table implies `light`. |
 | `bucket` | integer | `0` | Routing bucket. See [Buckets](#buckets-the-prop-nobody-can-see). |
-| `physics` | string | `"static"` | `static`, `kinematic`, `dynamic`, `none`. |
-| `collision` | boolean | `true` | |
+| `physics` | string | `"static"` | `static`, `kinematic`, `dynamic`, `none`. `none` selects a non-solid visual host alongside `collision = false`. |
+| `collision` | boolean | `true` | `false` (or `physics = "none"`) uses a visual-only `_attached.ent` host (or `ToggleCollision(false)` fallback) so the prop does not block `Static` raycasts. |
 | `visible` | boolean | `true` | `false` keeps the registry entry and hides the object. |
 | `appearance` | string | `""` | Template appearance name. |
 | `light` | table | — | Only with `kind = "light"`. See [Lights](#lights). |
@@ -230,7 +232,7 @@ reach for from the server side.
 ## Changing a prop that already exists
 
 ```lua
-Open77.props.setTransform(id, { position = { x = -1442.2, y = 127.4, z = 18.0 }, yaw = 45.0 })
+Open77.props.setTransform(id, { position = { x = -1442.2, y = 127.4, z = 18.0 }, yaw = 45.0, pitch = 10.0, roll = 0.0 })
 Open77.props.update(id, { visible = false })
 Open77.props.setBucket(id, 12)
 Open77.props.remove(id)
@@ -242,14 +244,14 @@ local howMany = Open77.props.clear()   -- everything this resource owns; returns
 `streamingRadius`, `streamingHysteresis` and `ttlMs`. Passing `ttlMs = 0`
 clears an expiry without recreating anything.
 
-Position, yaw and scale go through `setTransform` instead, because they
-belong together and because moving is the one change the engine will take on
-a live object. **A move is cheap and invisible; most other changes are
-not.** Position and yaw are written straight onto the existing entity, so a
-prop that travels looks like one object travelling. A change the renderer
-only reads when it builds the object — scale, or a light switching between
-point and spot — costs a rebuild: same id, but a visible blink. The API does
-that rather than accepting your patch and quietly rendering the old thing.
+Position, orientation (`yaw`, `pitch`, `roll` in degrees, canonical REDengine intrinsic Z-X-Y:
+`Qz(yaw) * Qx(pitch) * Qy(roll)`) and scale go through `setTransform` instead, because they
+belong together and because moving or rotating is handled in place on the live object.
+**Position and 3-axis rotation happen in place with zero respawn; omitting `pitch` or `roll`
+preserves the prop's existing angle on that axis.** A change the renderer only reads when it
+builds the object — scale, or a light switching between point and spot — costs a rebuild: same
+id, but a visible blink. The API does that rather than accepting your patch and quietly rendering
+the old thing.
 
 **`model` and `kind` are not patchable at all.** A different model is a
 different object; remove it and create the new one, and accept the new id.
@@ -335,7 +337,7 @@ end
 ```
 
 A snapshot carries `id`, `resource`, `kind`, `model`, `appearance`,
-`physics`, `yaw`, `bucket`, `revision`, `collision`, `visible`,
+`physics`, `yaw`, `pitch`, `roll`, `bucket`, `revision`, `collision`, `visible`,
 `streamingRadius`, `streamingHysteresis`, `light`, a nested `position` and
 `scale`, and `x`/`y`/`z` flattened alongside the nested `position` — both
 spellings are present, so read whichever suits you. `revision` is a
@@ -702,9 +704,10 @@ They are the fastest way to survey a scene and to check that an alias renders
 before you write it into Lua.
 
 ```text
-prop.here barrier.concrete
+prop.here barrier.concrete 45 0 0
 prop.near 25
-prop.move 1 -1448.6 102.4 15.6 90
+prop.move 1 -1448.6 102.4 15.6 90 10 0
+prop.rotate 1 90 15 -5
 prop.pickup 1
 prop.drop
 light.here 60 14 1 0.82 0.55
@@ -713,9 +716,10 @@ fx.here fire.small
 
 | Command | Form | Access |
 |---|---|---|
-| `prop.create` | `<model> <x> <y> <z> [yaw] [bucket]` | restricted |
-| `prop.here` | `<model> [yaw]` — at your feet, in your bucket | restricted |
-| `prop.move` | `<id> <x> <y> <z> [yaw]` | restricted |
+| `prop.create` | `<model> <x> <y> <z> [yaw] [bucket] [pitch] [roll]` | restricted |
+| `prop.here` | `<model> [yaw] [pitch] [roll]` — at your feet, in your bucket | restricted |
+| `prop.move` | `<id> <x> <y> <z> [yaw] [pitch] [roll]` | restricted |
+| `prop.rotate` | `<id> <yaw> [pitch] [roll]` — rotate in place without moving | restricted |
 | `prop.remove` | `<id>` | restricted |
 | `prop.clear` | — everything this resource owns | restricted |
 | `prop.pickup` | `<id>` — within 4 m | restricted |
@@ -762,7 +766,12 @@ A client resource holding `world.props` can create props too. They are
 calling resource, they count against the client quotas of 256 per resource
 and 1,024 in total, and they are never sent to anybody. That is what makes
 them useful — a placement ghost, a build cursor, a preview the player drags
-around before the server is asked to commit it.
+around before the server is asked to commit it. Local props created with
+`collision = false` or `physics = "none"` use visual-only `_attached.ent` hosts
+(or `ToggleCollision(false)` fallback) so ghosts do not block `Static` raycasts.
+Use `Open77.props.bounds(propId)` on the client to inspect loaded mesh bounds
+(`min`, `max`, `size`, `center`, `worldMin`, `worldMax`, `source = "loaded_mesh_bounds"`)
+for both caller-owned local props and server-projected props.
 
 So if you go looking for `Open77.props.local_.create`, there is none, and its
 absence is the design. A local table would only make sense as the counterpart

@@ -1,4 +1,4 @@
-/** Sync the RTTI guide and five client contracts from a committed platform revision. */
+/** Sync the RTTI guide and ten client contracts from a committed platform revision. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -21,7 +21,7 @@ const hash = (text) => createHash("sha256").update(text).digest("hex");
 const key = (entry) => `${entry.runtime}:${entry.qualified}`;
 const selected = (entry) => entry.namespace === "Open77.rtti";
 const incoming = reviewApiEntries(JSON.parse(await read(path.join(source, "data/api.json"))).filter(selected));
-assert.deepEqual(incoming.map(key).sort(), ["call", "hook", "release", "resolve", "unhook"].map((name) => `client:Open77.rtti.${name}`).sort());
+assert.deepEqual(incoming.map(key).sort(), ["call", "fields", "gameInstance", "get", "hook", "new", "release", "resolve", "set", "unhook"].map((name) => `client:Open77.rtti.${name}`).sort());
 for (const entry of incoming) {
   assert.ok(!entry.inferred && entry.description && entry.example, key(entry));
   assert.deepEqual(entry.permissions, ["rtti.native"], key(entry));
@@ -62,4 +62,4 @@ if (check) {
   await writeFile(target, text);
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 }
-console.log(`RTTI documentation ${check ? "verified" : "synced"}: one guide and five client contracts.`);
+console.log(`RTTI documentation ${check ? "verified" : "synced"}: one guide and ten client contracts.`);

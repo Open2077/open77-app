@@ -173,6 +173,7 @@ Create failures return `nil, reason`:
 | `invalid_layer`, `permission_denied:ui.system`, `permission_denied:ui.debug` | layer and permissions |
 | `nativeui_instance_limit` | the resource already owns 32 documents |
 | `invalid_models`, `invalid_model_data`, `model_must_be_a_table_of_fields`, `invalid_events` | `models` / `events` shapes |
+| `invalid_cursor_spec`, `invalid_cursor_name`, `invalid_cursor_size`, `invalid_cursor_hotspot`, `cursor_rml_too_large`, `cursor_limit` | `cursor` / `cursors` validation; see [custom cursors](native-ui-documents.md#custom-cursors) |
 | `invalid_projection` | see [3D HUDs](native-ui-3d.md) |
 | `nativeui_unavailable_on_this_host` | the renderer is not running (a server, or a headless client) |
 
@@ -198,7 +199,7 @@ message every 10 seconds.
 ## Continue
 
 - [Documents, data and events](native-ui-documents.md) — every `Open77.ui` call, data models,
-  events, focus and input.
+  events, focus, input and custom cursors.
 - [RML and RCSS for web developers](native-ui-rml.md) — what differs from HTML/CSS, and the traps.
 - [Motion](native-ui-motion.md) — springs, keyframes and layout transitions.
 - [Effects, shapes and themes](native-ui-effects.md) — the design system, GPU filters, custom HLSL

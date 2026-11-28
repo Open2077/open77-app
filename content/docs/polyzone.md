@@ -210,10 +210,14 @@ The editor is a local authoring tool; the server ACL protects persistent saves.
 
 ## New engine API and lifecycle
 
-`Open77.world.entityGeometry(handleOrTypedReference)` (`world.query`) returns
+`Open77.world.entityGeometry(handleOrTypedReference)` (`world.query`) accepts a local entity
+handle or a typed reference `{ kind = 'entity' | 'player' | 'vehicle' | 'npc' | 'prop', id = ... }`
+(decimal-string IDs accepted for `prop`) and returns
 `{attached,entity,position,forward,orientation,bounds?,head?,damage?}` or `nil,reason`.
 `bounds` contains `min`, `max`, `source='loaded_mesh_bounds'`. `orientation` is
-`{x,y,z,w}`. Missing bounds/head/health are omitted, never fabricated.
+`{x,y,z,w}`. Missing bounds/head/health are omitted, never fabricated. For full local and
+world-space prop AABBs (including caller-owned local props), see
+[`Open77.props.bounds`](/docs/props#mesh-bounds-open77propsbounds).
 
 ```lua
 local ok, reason = Open77.debugDraw.set('my-area', {

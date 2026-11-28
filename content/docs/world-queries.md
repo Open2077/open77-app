@@ -102,6 +102,8 @@ local hit = Open77.world.raycast(from, to, { entities = true })
 if hit and hit.hit and hit.entity then
     if hit.entity.playerId then
         print(("hit player %d in the %s"):format(hit.entity.playerId, hit.entity.kind))
+    elseif hit.entity.propId or hit.entity.localPropId then
+        print(("hit prop %s"):format(hit.entity.propId or hit.entity.localPropId))
     else
         print(("hit a vanilla %s (%s)"):format(hit.entity.kind, hit.entity.className))
     end
@@ -109,9 +111,11 @@ end
 ```
 
 `entity` is `{ engineEntity, className, kind, position, distance }` plus **one** of `playerId`,
-`vehicleId` or `npcId` when the thing belongs to Open77. A vanilla NPC or a parked car gets the
+`vehicleId`, `npcId`, `propId` (canonical decimal string for a replicated server prop) or
+`localPropId` (decimal string for a caller-owned local prop) when the thing belongs to Open77.
+When a prop is matched, `kind` is `"prop"`. A vanilla NPC or a parked car gets the
 engine identity and class name, without an Open77 ID. `kind` is the same vocabulary `Open77.inspector.target` uses -- `player`, `npc`,
-`vehicle`, `door`, `device`, `weapon`, `item`, `object` -- because it is the same table.
+`vehicle`, `prop`, `door`, `device`, `weapon`, `item`, `object` -- because it is the same table.
 
 `Open77.camera.aimRay(maxDistance?, { entities = true })` takes the option too, and is usually the
 call you actually want: "what is the reticle on" is the targeting and shot-validation question.
@@ -137,6 +141,7 @@ across the selected groups wins.
 local hit, reason = Open77.camera.aimRay(100, {
     groups = { "Vehicle", "Static", "Terrain" },
     entities = true,
+    ignore = { "self", { propId = previewPropId } },
 })
 if not hit then print(reason) end
 ```
@@ -144,7 +149,26 @@ if not hit then print(reason) end
 `Terrain` is separate from `Static`. `groups` replaces the `static` and `dynamic`
 flags; combining them returns `collision_groups_conflict`. A malformed list gives
 `invalid_collision_groups`; an unknown name gives `invalid_collision_group`.
-The `ignore` option is not supported and returns `ray_ignore_unavailable`.
+
+### Ignoring entities (`options.ignore`)
+
+`Open77.world.raycast`, `Open77.camera.aimRay` and `Open77.camera.screenRaycast` accept
+`options.ignore` to exclude specific entities along each traced lane via bounded per-lane ray
+stepping (up to 16 steps per lane). Pass a single target or a dense array of 1 to 16 targets:
+
+| Target form | Excludes |
+|---|---|
+| `0` or `"self"` | The local player |
+| `{ propId = id }` | A caller-owned local prop or server-projected prop (both visual and scaled collider entities) |
+| `{ entity = id }` | Receiver-local Open77 entity handle |
+| `{ engineEntity = id }` | REDengine entity ID (decimal string or integer) |
+| `{ playerId = id }` | Replicated player |
+| `{ vehicleId = id }` | Replicated vehicle |
+| `{ npcId = id }` | Replicated NPC |
+
+Malformed entries, empty tables, tables with more than one key, or arrays longer than 16 entries
+return `nil, "invalid_ray_ignore"`. Hosts without ignore support return
+`nil, "ray_ignore_unavailable"`.
 
 ## Where you are
 

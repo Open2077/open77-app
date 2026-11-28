@@ -37,22 +37,30 @@ camera state returns `camera_projection_mismatch` rather than a guessed directio
 
 ```lua
 local hit, reason = Open77.camera.screenRaycast(0.5, 0.5, 12, {
-    static = true, dynamic = true, self = true -- Optional visible F7 body picking.
+    static = true, dynamic = true, self = true, -- Optional visible F7 body picking.
+    ignore = { { propId = previewPropId } },    -- Optional 1..16 targets to step past.
 })
 if not hit then print(reason); return end
 if not hit.hit then return end
 print(hit.position.x, hit.distance, hit.material)
 if hit.target then
-    print(hit.target.kind, hit.target.engineEntity, hit.target.vehicleId)
+    print(hit.target.kind, hit.target.engineEntity, hit.target.propId or hit.target.localPropId or hit.target.vehicleId)
 end
 ```
 
-Uses the same arguments as `screenRay`, plus optional boolean collision filters.
-Both filters default to true; at least one must remain enabled. It selects the
+Uses the same arguments as `screenRay`, plus optional collision and exclusion filters.
+`static` and `dynamic` default to true; at least one must remain enabled. It selects the
 nearest blocking physical hit, not the nearest object to the cursor. Static,
 dynamic, terrain, collider, destructible, vehicle and NPC-hitbox categories are
 included; the two options restrict actor mobility, not the target's Lua kind.
 Query-only player sensors are excluded.
+
+`ignore` accepts a single target or dense array of 1 to 16 targets to exclude along the ray
+(matching `Open77.world.raycast`): `0` or `"self"`, `{ propId = id }` (excludes both visual and
+scaled collider entities for local and server-projected props), `{ entity = id }`,
+`{ engineEntity = id }`, `{ playerId = id }`, `{ vehicleId = id }` or `{ npcId = id }`. Ignoring
+self also suppresses `self=true` F7 presentation hits. Malformed values or more than 16 entries
+return `nil, "invalid_ray_ignore"`.
 
 `self` is a third strict boolean, **false by default**. With `self=true` and
 `dynamic=true`, the active visible F7 body is also tested using capsules around
@@ -83,8 +91,9 @@ resource requests, not the F7 proxy's ephemeral engine handle.
 The descriptor contains `engineEntity` as a **decimal string**, `className`,
 `kind` and `networked`. Supported classifications include player, vehicle, NPC,
 prop, door, device, item and object. Recognized network entities additionally
-carry the corresponding `playerId`, `vehicleId`, `npcId` or `propId`.
-`propId` is a **decimal string**, matching the props API; the other canonical IDs
+carry the corresponding `playerId`, `vehicleId`, `npcId` or `propId`; caller-owned
+local props report `kind = "prop"` with `localPropId` (`networked = false`).
+`propId` and `localPropId` are **decimal strings**, matching the props API; the other canonical IDs
 are Lua integers. An NPC's `record`, when available, is its actual `Character.*`
 record, not the virtual template label.
 `entity`, when present, is an Open77 **local** registry handle encoded as a string.
@@ -158,5 +167,6 @@ distance, life state, cooldown and gameplay permissions independently.
 
 Common errors: `permission_denied:world.query`, `permission_denied:input.actions`,
 `screen_query_unavailable_on_this_host`, `invalid_screen_coordinates_or_distance`,
-`invalid_collision_options`, `camera_unavailable`, `camera_projection_mismatch`,
+`invalid_collision_options`, `invalid_ray_ignore`, `ray_ignore_unavailable`,
+`camera_unavailable`, `camera_projection_mismatch`,
 `game_not_focused`, `cursor_unavailable`, `viewport_unavailable`.
