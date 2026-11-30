@@ -398,6 +398,12 @@
           "description": "Hold a player's body still: the authoritative server freeze on the engine's own movement restriction, the presentation-local client hold, what a freeze stops and what it deliberately does not."
         },
         {
+          "slug": "player-placement",
+          "kind": "guide",
+          "nav": "Collision & RP placement",
+          "description": "Turn the local player's push-back collision off and place the body precisely for RP scenes: the Open77.placement session, its tether and options, reachable end positions and automatic cleanup."
+        },
+        {
           "slug": "active-ragdoll",
           "kind": "guide",
           "source": "authored",

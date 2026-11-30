@@ -354,6 +354,11 @@ function usageGuide(raw: ApiEntryRaw, runtime: ApiRuntime) {
   if (raw.namespace === "Open77.players" && /^(setFrozen|isFrozen)$/.test(raw.name)) {
     return { usageGuideHref: "/docs/player-freeze", usageGuideLabel: "Freezing a player guide" };
   }
+  if (runtime === "client" && (raw.namespace === "Open77.placement" ||
+    (raw.namespace === "Open77.players" && /^(setCollisionEnabled|isCollisionEnabled)$/.test(raw.name)) ||
+    (raw.namespace === "_G" && /^(SetPlayerCollisionEnabled|IsPlayerCollisionEnabled)$/.test(raw.name)))) {
+    return { usageGuideHref: "/docs/player-placement", usageGuideLabel: "Collision & RP placement guide" };
+  }
   if (runtime === "server" && raw.namespace === "Open77.vehicles" && /Properties$/.test(raw.name)) {
     return {
       usageGuideHref: "/docs/vehicles#vehicle-properties-and-what-cyberpunk-does-not-have",

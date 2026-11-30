@@ -709,6 +709,23 @@ to each resource. The trusted and server-downloaded hosts each have this
 ceiling. These are maximum allowances, not reserved memory or a higher tick
 rate. The dedicated server's Lua runtime has separate limits.
 
+### Server runtime limits
+
+Every entry into a server resource (an event handler, a command, a timer, an export call) runs
+under two quotas, checked every 10,000 Lua instructions:
+
+| Limit | Value | Error |
+|---|---|---|
+| Instructions per entry | 10,000,000 | `Open77 instruction quota exceeded` |
+| Time per entry | 1,000 ms of the script thread's CPU time, and 5 s of wall-clock time whatever the CPU use | `Open77 time quota exceeded (1000 ms)` |
+
+The time quota counts CPU time, so a busy host or OS preemption does not stop an ordinary script;
+the 5 s wall-clock bound still ends an entry that stalls without using the CPU. Both quotas are only
+checked between instructions: a few very heavy calls in a row (`string.rep` on megabytes, for
+example) can run past the limit before the next check. Lua memory is set per resource with
+`lua_memory_mb` in the manifest. To find the resource that slows the tick down, start the server with
+`OP77_SLOW_TICK_MS` (see [Server startup](/docs/server-startup#performance-and-diagnostics-variables)).
+
 The signed-manifest and transport/message size caps have not been tripled.
 For example, `readPackedFile` can read up to 3 MiB of raw file data, but its
 Base64 result may exceed the unchanged 2 MiB WebUI message limit. Do not use

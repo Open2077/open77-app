@@ -234,6 +234,23 @@ arguments, which process listings or panel logs can expose. Existing secret
 variables remain available: `OP77_LICENSE_KEY` and `OP77_DATABASE_CONNECTION`.
 See [SQL database setup](/docs/database) for database credentials and permissions.
 
+### Performance and diagnostics variables
+
+These variables are read once at startup and change how the server spends its tick. The defaults
+suit every server; change them only to diagnose a problem or for a very large population. They
+need the server from 2.50.0-unstable+op77.270.
+
+| Variable | Default | Effect |
+|---|---|---|
+| `OP77_SLOW_TICK_MS` | unset (off) | Logs a `[slow-tick]` warning for every tick slower than this many milliseconds, with the time spent polling, in sessions, world, scripts and administration, and the six heaviest Lua resources of that tick. No cost when unset. `OP77_SLOW_TICK_MS=20` is a good start on a 30 Hz server. |
+| `OP77_BUCKET_RETURN_PEERS_PER_TICK` | `32` (1-512) | When player scoping is off, a player entering a crowded routing bucket is introduced to this many players per tick instead of all at once. |
+| `OP77_GNS_MAX_RELIABLE_MESSAGES` | derived from the send buffer | Raises the per-connection cap on queued reliable messages (2048-131072). A connection over the cap is closed with `send_backpressure:reliable_capacity`. |
+| `OP77_PARALLEL_INTEREST=0` | parallel from 64 players | Runs player interest scanning on one thread. |
+| `OP77_PARALLEL_TIMED=0` | parallel from 32 viewers | Runs snapshot and NPC batch preparation on one thread (also turns off the parallel interest scan). |
+
+The parallel paths produce exactly the same packets as the single-threaded ones; the two `=0`
+switches exist only to rule them out while investigating a problem.
+
 ## Validate and troubleshoot
 
 Append `--check-config` to the same command and environment you intend to use:

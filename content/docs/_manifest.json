@@ -3,8 +3,8 @@
   "source": "https://github.com/Open2077/open77-base",
   "sourcePath": "wiki",
   "syncedAt": "2026-09-24T12:33:14.568Z",
-  "guides": 115,
-  "apiEntries": 1821,
+  "guides": 116,
+  "apiEntries": 1837,
   "files": [
     {
       "source": "wiki/pause-menu.md",
@@ -1233,8 +1233,8 @@
       "target": "content/docs/server-api.md",
       "slug": "server-api",
       "title": "Complete server Lua API",
-      "bytes": 224036,
-      "sha256": "712bd4dbd4bd4234403b2f83814ad9f412d160b57a1629bab503e4e3d3284a24",
+      "bytes": 224313,
+      "sha256": "28a9a5e037ec11c2e57024294624a45eeecdf5a511f223e74389251348fbbf55",
       "siteEditorial": {
         "redisAmendment": {
           "sourceRevision": "756a33bdc3777caa5a4cbb062d0bf2322513d53f",
@@ -1704,9 +1704,9 @@
     {
       "source": "wiki/data/api.json",
       "target": "content/api/api.json",
-      "entries": 1821,
-      "bytes": 2677390,
-      "sha256": "9012ce8adcdea88dca4aebcebc88a9d6e95727d9f94d3e6c1c2eab73d974cf7f",
+      "entries": 1837,
+      "bytes": 2699575,
+      "sha256": "8720aea81076147f2ed8094ea5a83ff3a6d43ade5d933e0faf7c42c4b9982976",
       "siteEditorial": {
         "owner": "website",
         "upstreamSnapshotSha256": "a2ab1237881a8ac872f3f2963eefbf77906b06d73256e24e3696c9fdc95bdda6",
@@ -1743,9 +1743,9 @@
     {
       "source": "wiki/data/permissions.json",
       "target": "content/api/permissions.json",
-      "entries": 180,
-      "bytes": 161747,
-      "sha256": "79552f873a4ac7d7ce17bad189edaf257910ca1bd4d603da6ac6a63ce3b9ac5f",
+      "entries": 189,
+      "bytes": 168733,
+      "sha256": "0a948627011ac61a579dfec1893e4dbd81d120fc10e2ff7ccf86045b9ecc07af",
       "siteAmendment": {
         "0": "V",
         "1": "e",
@@ -1929,9 +1929,9 @@
     {
       "source": "wiki/data/events.json",
       "target": "content/api/events.json",
-      "entries": 576,
-      "bytes": 400344,
-      "sha256": "f51f3b34e82808a4c208febc7a63f461643d6a140f7d0af1c13e68f42830a086",
+      "entries": 605,
+      "bytes": 420374,
+      "sha256": "d4cfcf8610845510b0f4bc4aed4eeb42b2d6825948bb94ad170e2d7b72d0f9cb",
       "siteAmendment": {
         "loadingSeatDocs": "See loadingSeatDocumentation; other contracts were preserved."
       },
@@ -2502,6 +2502,16 @@
           "review": "Server owner guide written from wiki/connection-preflight.md, the open77_preflight resource, server.schema.json and the launcher 0.2.21 server check; markup and Lua moved to content/guides/preflight-screens.md and content/guides/preflight-lua.md."
         }
       }
+    },
+    {
+      "source": "wiki/player-placement.md",
+      "target": "content/docs/player-placement.md",
+      "slug": "player-placement",
+      "title": "Local player collision & RP smart placement",
+      "bytes": 12890,
+      "sha256": "77191da737ef28f28c2ca84604f9e3e261e3c54cbeee9245126d943654dcc7e9",
+      "sourceRevision": "f5935d2bd0349e63822314b5594993fe64579a30",
+      "sourceSyncedAt": "2026-11-30T00:15:40.572Z"
     }
   ],
   "partialSync": {
@@ -2751,53 +2761,52 @@
   },
   "apiGapSync": {
     "tool": "scripts/sync-api-gaps.mjs",
-    "syncedAt": "2026-11-08T20:36:57.181Z",
-    "sourceRevision": "d2691f2f6eefb9d971183e256f7e9a0af8f5bd63",
+    "syncedAt": "2026-11-30T00:15:01.383Z",
+    "sourceRevision": "4bbb42fa2f16a51e3c799595c884050da815019c",
     "mode": "append-missing-preserve-site-entries",
     "added": {
-      "natives": [
-        "server:Open77.npcs.applyCrossfireDamage",
-        "server:Open77.npcs.getDifficulty",
-        "server:Open77.npcs.setDifficulty"
-      ],
+      "natives": [],
       "events": [
-        "onNpcPartHit",
-        "onNpcPlayerHit",
-        "onVehicleVisualChanged",
-        "open77:appearance:opened",
-        "open77:chimera:state",
-        "open77:chimera:visuals",
-        "open77:chimeraFrame",
-        "open77:chimeraLab:open",
-        "open77:chimeraLab:request",
-        "open77:chimeraLab:response",
-        "open77:chimeraReady",
-        "open77:chimeraVisuals",
-        "open77:cursor:changed",
-        "open77:mapProvider:query",
-        "open77:mapProvider:register",
-        "open77:mapProvider:show",
-        "open77:mapProvider:shown",
-        "open77:mapProvider:withdraw",
-        "open77:npcs:blast",
-        "open77:npcs:blastFx",
-        "open77:npcs:combatTarget",
-        "open77:npcs:victimHit",
-        "open77:playerGunfire",
-        "open77:scenes:idle",
-        "open77:scenes:refused",
-        "open77:scenes:spots",
-        "open77:scenes:stand",
-        "open77:scenes:start",
-        "open77:scenes:state",
-        "open77:scenes:sync",
-        "open77:vehicleSiren:toggle",
-        "open77:vehicleVisualChanged"
+        "onAccessChanged",
+        "onCancel",
+        "onEvent",
+        "onExecute",
+        "onModel",
+        "onPlayerRagdollChanged",
+        "onPreflight",
+        "onPreflightEnd",
+        "onPreflightEvent",
+        "onPreflightJoined",
+        "onPreflightRefused",
+        "onStart",
+        "open77:appearance:characterReady",
+        "open77:appearance:hold",
+        "open77:appearance:probe",
+        "open77:appearance:scopeEnteredMany",
+        "open77:body:changed",
+        "open77:clientcode:keys",
+        "open77:layers:record",
+        "open77:layers:request",
+        "open77:layers:self",
+        "open77:layers:set",
+        "open77:playerReset:rearmed",
+        "open77:ragdoll:ack",
+        "open77:ragdoll:ended",
+        "open77:ragdoll:state",
+        "open77:resources:activationFailed",
+        "open77:voice:nodeRemoved",
+        "open77:voice:sourceChanged"
       ],
       "permissions": [
-        "clothing.register",
-        "props.register",
-        "webui.cursor"
+        "player.body.read",
+        "player.body.switch",
+        "player.placement",
+        "player.ragdoll",
+        "players.preflight",
+        "ui.debug",
+        "ui.system",
+        "webui.frame_any",
+        "world.story"
       ]
     },
     "refreshed": []
@@ -2974,5 +2983,48 @@
     "since": "Every card whose route id the release reader sees takes the first published build registering it. Builds are read at the baseCommit their CDN release.json records (39 builds, 10 of which the first-parent walk of main resolved to another commit); the others at the main commit at publication time. A card the reader cannot see (Open77.webui.budget, the nine server Open77.consumables cards, Open77.players.allowEncumbrance and AllowEncumbrance) keeps its previous value.",
     "schemas": "content/api/schemas copied from open77-base d2691f2f: manifest.schema.json as committed, server-config.schema.json regenerated by extract-schemas.py (outbound HTTP limits).",
     "gaps": "See apiGapSync: natives, events and permissions appended from open77-base d2691f2f, events.json and permissions.json regenerated there by extract-events.py and extract-permissions.py; site entries untouched."
+  },
+  "placementDocumentation": {
+    "addedAt": "2026-11-30",
+    "release": "2.50.0-unstable+op77.270",
+    "sourceRevision": "f5935d2bd0349e63822314b5594993fe64579a30",
+    "guide": "content/docs/player-placement.md (sync-wiki --only)",
+    "apiCards": [],
+    "note": "Open77.placement and the collision natives are registered from scripting/src/PlacementBindings.inl, which wiki/tools/extract-api.py does not read; these cards are written by hand from that file and the guide.",
+    "permissionNativesAdded": {
+      "world.props": [
+        "Open77.props.bounds"
+      ],
+      "rtti.native": [
+        "Open77.rtti.fields",
+        "Open77.rtti.gameInstance",
+        "Open77.rtti.get",
+        "Open77.rtti.new",
+        "Open77.rtti.set"
+      ],
+      "players.life.read": [
+        "server:Open77.players.getDriveByState",
+        "server:Open77.players.isDriveByEnabled",
+        "server:Open77.players.isInDriveBy"
+      ],
+      "players.read": [
+        "Open77.players.getDriveByState",
+        "Open77.players.isDriveByEnabled",
+        "Open77.players.isInDriveBy"
+      ],
+      "vehicles.read": [
+        "Open77.vehicles.getSteeringInput",
+        "Open77.vehicles.getSteeringWheelAngle"
+      ],
+      "world.npcs": [
+        "server:Open77.npcs.applyCrossfireDamage",
+        "server:Open77.npcs.getDifficulty",
+        "server:Open77.npcs.setDifficulty",
+        "server:Open77.npcs.tasks.traffic"
+      ],
+      "world.vehicles": [
+        "server:Open77.vehicles.setLaunchVelocity"
+      ]
+    }
   }
 }
