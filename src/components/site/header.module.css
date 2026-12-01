@@ -405,3 +405,13 @@
 .menuLanguage {
   margin-top: 1.5rem;
 }
+
+/* In season the left group gains the theme switch (season-toggle.tsx). Beside
+   the full navigation there is no room for a fourth button before the first
+   link, and that link is the download page: the shortcut gives its place to
+   the switch there, and keeps it wherever the navigation is folded away. */
+@media screen and (min-width: 1251px) {
+  :global(html[data-season]) .header .buttons .download {
+    display: none;
+  }
+}

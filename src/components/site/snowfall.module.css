@@ -1,0 +1,27 @@
+/* Over the page, under the header (300), its menu (290) and the open panels
+   that sit just below them: snow falls in front of the content, never in front
+   of the navigation. */
+.snow {
+  z-index: 240;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  animation: snow-in 1.6s var(--ease-out-quad) both;
+  position: fixed;
+  inset: 0;
+}
+@keyframes snow-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+@media print {
+  .snow {
+    display: none;
+  }
+}

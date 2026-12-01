@@ -44,6 +44,12 @@
       "on": "Música ligada · trilha original de Cyberpunk 2077",
       "off": "Música desligada"
     },
+    "season": {
+      "turnOn": "Ligar o tema de inverno",
+      "turnOff": "Desligar o tema de inverno",
+      "on": "Tema de inverno ligado",
+      "off": "Tema de inverno desligado"
+    },
     "search": {
       "eyebrow": "Navegação rápida",
       "title": "Ir para",
@@ -216,6 +222,7 @@
       "marquee": "Multiplayer para",
       "intro": "Jogue <strong>Cyberpunk 2077 online</strong> em servidores da comunidade ou crie o seu próprio servidor e a sua própria experiência multiplayer.",
       "alpha": "O Open Alpha chegou. Jogue, hospede o seu servidor e comece a criar agora.",
+      "holidays": "Boas festas, chooms.",
       "download": "Baixar launcher",
       "build": "Crie o seu servidor",
       "altLeft": "V, protagonista de Cyberpunk 2077, olhando para a esquerda",

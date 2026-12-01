@@ -44,6 +44,12 @@
       "on": "Muzyka włączona · oryginalna ścieżka dźwiękowa z gry Cyberpunk 2077",
       "off": "Muzyka wyłączona"
     },
+    "season": {
+      "turnOn": "Włącz zimowy motyw",
+      "turnOff": "Wyłącz zimowy motyw",
+      "on": "Zimowy motyw włączony",
+      "off": "Zimowy motyw wyłączony"
+    },
     "search": {
       "eyebrow": "Szybka nawigacja",
       "title": "Przejdź do",
@@ -216,6 +222,7 @@
       "marquee": "Multiplayer do",
       "intro": "Graj w <strong>Cyberpunk 2077 online</strong> na serwerach społeczności albo stwórz własny serwer i własną rozgrywkę multiplayer.",
       "alpha": "Open Alpha już trwa. Graj, postaw swój serwer i zacznij tworzyć już teraz.",
+      "holidays": "Wesołych świąt, choomy.",
       "download": "Pobierz launcher",
       "build": "Zbuduj swój serwer",
       "altLeft": "V, bohater gry Cyberpunk 2077, zwrócony w lewo",

@@ -44,6 +44,12 @@
       "on": "Musik an · Original-Soundtrack von Cyberpunk 2077",
       "off": "Musik aus"
     },
+    "season": {
+      "turnOn": "Winter-Design einschalten",
+      "turnOff": "Winter-Design ausschalten",
+      "on": "Winter-Design an",
+      "off": "Winter-Design aus"
+    },
     "search": {
       "eyebrow": "Schnellnavigation",
       "title": "Gehe zu",
@@ -216,6 +222,7 @@
       "marquee": "Multiplayer für",
       "intro": "Spiel <strong>Cyberpunk 2077 online</strong> auf Community-Servern oder erstelle deinen eigenen Server und dein eigenes Multiplayer-Erlebnis.",
       "alpha": "Die Open Alpha ist da. Spiel, hoste deinen Server und fang jetzt an zu bauen.",
+      "holidays": "Frohe Feiertage, Chooms.",
       "download": "Launcher laden",
       "build": "Bau deinen Server",
       "altLeft": "V, die Hauptfigur von Cyberpunk 2077, blickt nach links",

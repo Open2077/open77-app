@@ -36,6 +36,18 @@ and every page passes the same tone to `<Page tone>`. Inside a page, use
 `var(--tone)` for accents; never hard-code `--yellow`/`--blue`/`--red` unless
 the colour carries a meaning of its own (e.g. a red "danger" state).
 
+## Seasonal theme
+
+Around the new year the site is offered as winter in Night City: a frozen plum
+instead of navy, lit by frost and a little red, under snow (`src/lib/season.ts` holds the dates, `src/styles/winter.css`
+the tokens). It is on by default and the visitor switches it with the snowflake
+in the header. Because the surfaces, lines and fades all derive from `--body`
+and `--text-secondary`, a page built from tokens follows without any work. A
+component that needs more than a recolour adds its rules to its own module
+under `html[data-season="winter"]` (see the home hero); never read the season in
+React to pick styles, the attribute is set before the first paint and React
+only learns it after hydration.
+
 ## Tokens (src/styles/system.css)
 
 - Colours: `--body`, `--text-primary`, `--text-dim` (secondary copy),

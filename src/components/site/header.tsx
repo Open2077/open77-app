@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { LanguageSelect } from "@/components/site/language-select";
 import { MusicToggle } from "@/components/site/music-toggle";
+import { SNOWFLAKE, SeasonToggle } from "@/components/site/season-toggle";
 import { Button } from "@/components/ui/button";
 import { cx } from "@/components/ui/cx";
 import { Dialog, type DialogHandle } from "@/components/ui/dialog";
@@ -16,6 +17,7 @@ import { SmartLink } from "@/components/ui/smart-link";
 import { useSession } from "@/lib/account/session";
 import { site } from "@/lib/site";
 import { toneForPath } from "@/lib/tone";
+import { setSeason, useSeason } from "@/lib/use-season";
 import { useLocale, useLocalizeHref, useMessages, useRoutePath } from "@/i18n/client";
 import { rich } from "@/i18n/format";
 
@@ -74,6 +76,7 @@ export function Header() {
   const m = useMessages("chrome");
   const { session } = useSession();
   const isAdmin = session?.role === "admin";
+  const season = useSeason();
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const searchRef = useRef<DialogHandle>(null);
@@ -151,11 +154,12 @@ export function Header() {
             lines="none"
             icon={download02}
             iconOnly
-            className={styles.button}
+            className={cx(styles.button, styles.download)}
             href="/download"
             aria-label={m.downloadLauncherLabel}
           />
           <MusicToggle className={styles.button} />
+          <SeasonToggle className={styles.button} />
         </div>
         <nav className={styles.nav} aria-label={m.mainNav}>
           {Object.entries(NAV).map(([side, items]) => (
@@ -250,6 +254,14 @@ export function Header() {
                 <Icon glyph={search01} />
               </button>
             </li>
+            {season === "closed" ? null : (
+              <li>
+                <button type="button" aria-pressed={season === "on"} onClick={() => setSeason(season !== "on")}>
+                  <Glitch>{season === "on" ? m.season.on : m.season.off}</Glitch>
+                  <Icon glyph={SNOWFLAKE} />
+                </button>
+              </li>
+            )}
           </ul>
           <div className={styles.menuCta}>
             <Button lines="left" href="/download" size="lg">

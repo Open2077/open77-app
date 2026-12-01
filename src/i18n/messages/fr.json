@@ -44,6 +44,12 @@
       "on": "Musique activée · bande originale de Cyberpunk 2077",
       "off": "Musique coupée"
     },
+    "season": {
+      "turnOn": "Activer le thème d’hiver",
+      "turnOff": "Désactiver le thème d’hiver",
+      "on": "Thème d’hiver activé",
+      "off": "Thème d’hiver désactivé"
+    },
     "search": {
       "eyebrow": "Navigation rapide",
       "title": "Aller à",
@@ -216,6 +222,7 @@
       "marquee": "Multijoueur pour",
       "intro": "Jouez à <strong>Cyberpunk 2077 en ligne</strong> sur des serveurs communautaires, ou créez votre propre serveur et votre propre expérience multijoueur.",
       "alpha": "L’Open Alpha est là. Jouez, hébergez votre serveur et commencez à créer dès maintenant.",
+      "holidays": "Joyeuses fêtes, chooms.",
       "download": "Télécharger le launcher",
       "build": "Créer votre serveur",
       "altLeft": "V, le protagoniste de Cyberpunk 2077, tourné vers la gauche",

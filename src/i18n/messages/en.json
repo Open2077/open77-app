@@ -44,6 +44,12 @@
       "on": "Music on · Cyberpunk 2077 original score",
       "off": "Music off"
     },
+    "season": {
+      "turnOn": "Turn the winter theme on",
+      "turnOff": "Turn the winter theme off",
+      "on": "Winter theme on",
+      "off": "Winter theme off"
+    },
     "search": {
       "eyebrow": "Quick navigation",
       "title": "Go to",
@@ -216,6 +222,7 @@
       "marquee": "Multiplayer for",
       "intro": "Play <strong>Cyberpunk 2077 online</strong> on community servers, or create your own server and your own multiplayer experience.",
       "alpha": "Open Alpha is here. Play, host your server and start building now.",
+      "holidays": "Happy holidays, chooms.",
       "download": "Download launcher",
       "build": "Build your server",
       "altLeft": "V, the Cyberpunk 2077 protagonist, facing left",

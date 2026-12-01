@@ -1,0 +1,27 @@
+/*
+ * Winter in Night City: the seasonal theme (src/lib/season.ts).
+ *
+ * The page cools from navy to a frozen plum, lit from above by a pale frost
+ * and from one corner by the red of the season; every surface, line and fade
+ * is derived from --body and --text-secondary, so they follow. Yellow is the
+ * brand and stays. The creators' blue cools to ice and the developers' red
+ * warms from magenta to signal red, which keeps the three tones apart.
+ *
+ * Only tokens and the page atmosphere live here. A component that changes with
+ * the season says so in its own module, under html[data-season="winter"].
+ */
+:root[data-season="winter"] {
+  --body: #0e0913;
+  --text-secondary: #7d7594;
+  --blue: #a6ecff;
+  --red: #ff2f47;
+  /* The frost: the light of snow, used for the glows of the season. */
+  --frost: oklch(0.86 0.06 228);
+}
+html[data-season="winter"] {
+  background-image:
+    radial-gradient(ellipse 120% 62% at 50% -22%, oklch(from var(--frost) l c h / 0.26) 0%, #0000 72%),
+    radial-gradient(ellipse 62% 48% at 104% 106%, oklch(from var(--red) 0.42 0.16 h / 0.3) 0%, #0000 70%),
+    radial-gradient(ellipse 55% 40% at -6% 104%, oklch(from var(--frost) l c h / 0.09) 0%, #0000 70%);
+  background-attachment: fixed;
+}

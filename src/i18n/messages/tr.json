@@ -44,6 +44,12 @@
       "on": "Müzik açık · Cyberpunk 2077 orijinal müzikleri",
       "off": "Müzik kapalı"
     },
+    "season": {
+      "turnOn": "Kış temasını aç",
+      "turnOff": "Kış temasını kapat",
+      "on": "Kış teması açık",
+      "off": "Kış teması kapalı"
+    },
     "search": {
       "eyebrow": "Hızlı gezinme",
       "title": "Şuraya git",
@@ -216,6 +222,7 @@
       "marquee": "Çok oyunculu",
       "intro": "<strong>Cyberpunk 2077’yi çevrimiçi</strong> topluluk sunucularında oyna ya da kendi sunucunu kurup kendi çok oyunculu deneyimini yarat.",
       "alpha": "Open Alpha başladı. Hemen oyna, sunucunu barındır ve geliştirmeye başla.",
+      "holidays": "İyi tatiller, chooms.",
       "download": "Başlatıcıyı indir",
       "build": "Sunucunu kur",
       "altLeft": "Cyberpunk 2077’nin ana karakteri V, sola bakıyor",

@@ -15,6 +15,7 @@ import { DESKTOP_QUERY, useIsVerticalScroll } from "./scroll-mode";
 import { Video } from "@/components/ui/video";
 import { useMessages } from "@/i18n/client";
 import { rich } from "@/i18n/format";
+import { useSeason } from "@/lib/use-season";
 
 import characterStyles from "./hero-character.module.css";
 import styles from "./hero.module.css";
@@ -54,12 +55,16 @@ export function Hero() {
   const renderRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
   const backgroundRef = useRef<HTMLDivElement>(null);
+  const castRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const vertical = useIsVerticalScroll();
   const home = useMessages("home");
   const m = home.hero;
+  // The winter theme replaces the looping video with its own scene (the styles
+  // key on <html data-season>); there is then no reason to keep downloading it.
+  const winter = useSeason() === "on";
 
-  useParallax([{ ref: renderRef }, { ref: logoRef, depth: 3 }, { ref: backgroundRef, depth: -2 }]);
+  useParallax([{ ref: renderRef }, { ref: castRef }, { ref: logoRef, depth: 3 }, { ref: backgroundRef, depth: -2 }]);
 
   useGSAP(
     () => {
@@ -113,11 +118,22 @@ export function Hero() {
           <div className={styles.text}>
             <p className={styles.intro}>{rich(m.intro, { strong: (chunk) => <strong>{chunk}</strong> })} </p>
             <p className={styles.alpha}>{m.alpha}</p>
+            <p className={styles.holidays}>
+              <span>{m.holidays}</span>
+            </p>
           </div>
         </div>
         <div ref={renderRef} className={styles.render}>
           <HeroCharacter side="left" src="/home/img/hero-v-left.webp" alt={m.altLeft} width={1092} height={1251} />
           <HeroCharacter side="right" src="/home/img/hero-v-right.webp" alt={m.altRight} width={1784} height={2048} />
+        </div>
+      </div>
+      {/* Winter theme: the two characters of the snowball fight, cut out of the scene
+          so they stand in front of the title and move against it, as the two V do. */}
+      <div className={styles.cast} aria-hidden="true">
+        <div ref={castRef} className={styles.castMover}>
+          <div className={cx(styles.castSide, styles.castLeft)} data-render="left" />
+          <div className={cx(styles.castSide, styles.castRight)} data-render="right" />
         </div>
       </div>
       <div className={styles.buttons}>
@@ -132,7 +148,8 @@ export function Hero() {
         <div ref={scrollRef} className={styles.bgScroll}>
           <div ref={backgroundRef} className={styles.bg}>
             <div className={styles.shift} data-video-shift>
-              <Video id="hero" autoPlay priority />
+              {winter ? null : <Video id="hero" autoPlay priority />}
+              <div className={styles.winter} aria-hidden="true" />
             </div>
           </div>
         </div>

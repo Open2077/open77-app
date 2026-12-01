@@ -42,7 +42,7 @@
   inset: 0;
 }
 .layer[data-scene="creators"] {
-  --gradient: linear-gradient(100deg, var(--body-0, #050c1600) 4%, var(--Body, #050c16bf) 63%);
+  --gradient: linear-gradient(100deg, var(--body-0) 4%, oklch(from var(--body) l c h / 0.75) 63%);
 }
 .mover {
   --grayscale: 0;

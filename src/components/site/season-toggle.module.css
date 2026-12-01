@@ -1,0 +1,26 @@
+/* Out of season there is no theme to switch. */
+:global(html:not([data-season])) .toggle {
+  display: none;
+}
+.toggle svg {
+  transition:
+    rotate 0.9s var(--ease-out-expo),
+    opacity var(--transition-link);
+}
+/* Turned off: the flake is still there, unlit. */
+:global(html[data-season="off"]) .toggle:not(:hover) svg {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toggle:hover svg {
+    rotate: 60deg;
+  }
+}
+
+/* Phones: the left group would run into the centred logo, as with the music;
+   the switch is in the menu there. */
+@media screen and (max-width: 600px) {
+  .toggle {
+    display: none;
+  }
+}

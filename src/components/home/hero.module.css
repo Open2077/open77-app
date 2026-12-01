@@ -342,3 +342,160 @@
   position: fixed;
   inset: 0;
 }
+
+/*
+ * Winter theme (src/lib/season.ts). The snowball fight replaces the video and
+ * brings its own characters, so the two cut-outs step aside; a dark centre
+ * keeps the title, the logo and the copy readable over the red sky.
+ */
+.winter,
+.holidays {
+  display: none;
+}
+html[data-season="winter"] .winter {
+  background: url(/assets/season/winter/night-city-snowfight-v1.webp) center 62% / cover no-repeat;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+/* The red sky freezes over towards the top: a cold light that takes the hue of
+   the picture and leaves its drawing. It stops above the snow, so both layers
+   of the desktop scene keep the same ground. */
+html[data-season="winter"] .winter:before {
+  content: "";
+  background: linear-gradient(to bottom, oklch(0.76 0.1 226) 0%, oklch(0.74 0.09 234 / 0.8) 26%, #0000 58%);
+  mix-blend-mode: color;
+  /* Gentle where the picture is in one piece: the characters are under it too. */
+  opacity: 0.5;
+  position: absolute;
+  inset: 0;
+}
+html[data-season="winter"] .winter:after {
+  content: "";
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 52%, oklch(from var(--body) l c h / 0.82) 0%, oklch(from var(--body) l c h / 0.5) 55%, var(--body-0) 100%),
+    linear-gradient(to bottom, oklch(from var(--body) l c h / 0.7) 0%, var(--body-0) 30%);
+  position: absolute;
+  inset: 0;
+}
+html[data-season="winter"] .shift video,
+html[data-season="winter"] .render {
+  display: none;
+}
+html[data-season="winter"] .bgWrapper:before {
+  inset: 62% 0 0;
+}
+/*
+ * On the desktop layout (the sticky hero) the scene comes in two layers that
+ * give back the full picture when they rest on each other: a plate without the
+ * two foreground characters, and the characters with the snow in front of them
+ * (.cast), above the title. Both fill the same box with the same fit, so they
+ * line up at any window size; the pointer then moves them apart.
+ */
+.cast {
+  display: none;
+}
+.castMover {
+  isolation: isolate;
+  will-change: transform;
+  position: absolute;
+  inset: -32px -40px;
+}
+.castSide {
+  background: url(/assets/season/winter/night-city-snowfight-cast-v1.webp) center 62% / cover no-repeat;
+  position: absolute;
+  inset: 0;
+}
+/* One picture, two halves: each side leaves on its own when the hero scrolls away. */
+.castLeft {
+  clip-path: inset(0 50% 0 0);
+}
+.castRight {
+  clip-path: inset(0 0 0 50%);
+}
+@media screen and (min-width: 1086px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-season="winter"]:not([data-scroll="vertical"]) .winter {
+    background-image: url(/assets/season/winter/night-city-snowfight-plate-v1.webp);
+  }
+  /* The characters are on their own layer here, so the sky can freeze fully. */
+  html[data-season="winter"]:not([data-scroll="vertical"]) .winter:before {
+    opacity: 0.9;
+  }
+  /* A tighter dark centre than over the flat picture: it must not reach the
+     snow the cast carries, or that snow would show brighter than the plate's. */
+  html[data-season="winter"]:not([data-scroll="vertical"]) .winter:after {
+    background:
+      radial-gradient(ellipse 27% 40% at 50% 54%, oklch(from var(--body) l c h / 0.8) 0%, oklch(from var(--body) l c h / 0.45) 55%, var(--body-0) 100%),
+      linear-gradient(to bottom, oklch(from var(--body) l c h / 0.7) 0%, var(--body-0) 30%);
+  }
+  html[data-season="winter"]:not([data-scroll="vertical"]) .cast {
+    z-index: 6;
+    pointer-events: none;
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  /* The fade into the page at the foot of the hero, moved above both layers. */
+  html[data-season="winter"]:not([data-scroll="vertical"]) .bgWrapper:before {
+    display: none;
+  }
+  html[data-season="winter"]:not([data-scroll="vertical"]) .cast:after {
+    content: "";
+    background: linear-gradient(to bottom, var(--body-0) 0%, var(--body) 100%);
+    position: absolute;
+    inset: 62% 0 0;
+  }
+}
+/* Phones: a portrait cut of the same scene, held in the top of the hero so the
+   face clears the title, and faded into the page below it. */
+@media screen and (max-width: 786px) {
+  html[data-season="winter"] .winter {
+    background-image: url(/assets/season/winter/night-city-snowfight-portrait-v1.webp);
+    background-position: center top;
+    height: min(122vw, 78%);
+    inset: 0 0 auto;
+  }
+  html[data-season="winter"] .winter:after {
+    background: linear-gradient(to bottom, oklch(from var(--body) l c h / 0.6) 0%, oklch(from var(--body) l c h / 0.05) 26%, oklch(from var(--body) l c h / 0.05) 48%, var(--body) 100%);
+  }
+  html[data-season="winter"] .bgWrapper:before {
+    inset: 30% 0 0;
+  }
+}
+/* The greeting of the season, as a slanted tag between two pairs of slashes. */
+html[data-season="winter"] .holidays {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: -0.06em;
+  color: var(--body);
+  align-self: center;
+  padding: 0.7em 3.2em 0.6em;
+  font-size: calc(0.185185vw + 11.4074px);
+  font-style: italic;
+  line-height: 1;
+  display: inline-flex;
+  position: relative;
+}
+html[data-season="winter"] .holidays:before {
+  content: "";
+  --slash: 0.45em;
+  background: linear-gradient(
+    to right,
+    var(--yellow) 0 var(--slash),
+    #0000 var(--slash) calc(var(--slash) * 2),
+    var(--yellow) calc(var(--slash) * 2) calc(var(--slash) * 3),
+    #0000 calc(var(--slash) * 3) calc(var(--slash) * 4.4),
+    var(--yellow) calc(var(--slash) * 4.4) calc(100% - var(--slash) * 4.4),
+    #0000 calc(100% - var(--slash) * 4.4) calc(100% - var(--slash) * 3),
+    var(--yellow) calc(100% - var(--slash) * 3) calc(100% - var(--slash) * 2),
+    #0000 calc(100% - var(--slash) * 2) calc(100% - var(--slash)),
+    var(--yellow) calc(100% - var(--slash)) 100%
+  );
+  transform: skewX(var(--skew));
+  position: absolute;
+  inset: 0;
+}
+html[data-season="winter"] .holidays span {
+  position: relative;
+}
