@@ -6,6 +6,8 @@
  * to render a disabled state instead of a dead anchor.
  */
 
+import { inSeason } from "./season";
+
 /**
  * Canonical origin. Always the production origin, even on preview deployments,
  * so canonical URLs and structured data never point at a throwaway host.
@@ -15,6 +17,15 @@ export const SITE_URL = "https://open2077.net";
 /** True only for the production deployment; previews are excluded from indexing. */
 export const IS_PRODUCTION_DEPLOY =
   process.env.VERCEL_ENV === undefined || process.env.VERCEL_ENV === "production";
+
+/**
+ * The link previews (1280×720). The ?v= is the first 8 hex digits of the file's
+ * SHA-256: Discord, Telegram and the CDN cache previews per URL, so a new image
+ * needs a new value or nobody ever refetches it.
+ */
+const OG_IMAGE = "/thumbnail.png?v=c83bdb9c";
+/** The same card for the winter theme (lib/season.ts): public/thumbnail-winter.png. */
+const OG_IMAGE_WINTER = "/thumbnail-winter.png?v=b5e09133";
 
 export const site = {
   name: "OPEN//77",
@@ -55,12 +66,14 @@ export const site = {
     "always require your own legal copy of Cyberpunk 2077. The platform does not accept piracy, and " +
     "pirated or cracked copies are neither supported nor welcome.",
   /**
-   * The link preview, from the nuixw design (public/thumbnail.png, 1280×720).
-   * The ?v= is the first 8 hex digits of the file's SHA-256: Discord, Telegram
-   * and the CDN cache previews per URL, so a new image needs a new value or
-   * nobody ever refetches it.
+   * The link preview, from the nuixw design; the winter card while the season
+   * is open. A crawler cannot be asked what the visitor chose, so this follows
+   * the dates alone. Prerendered pages read it when they are built: the card
+   * changes with the first deployment inside, then after, the season.
    */
-  ogImage: "/thumbnail.png?v=c83bdb9c",
+  get ogImage(): string {
+    return inSeason(new Date()) ? OG_IMAGE_WINTER : OG_IMAGE;
+  },
   ogImageSize: { width: 1280, height: 720 },
   links: {
     /**
