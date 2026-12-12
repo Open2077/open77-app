@@ -53,16 +53,16 @@ export function downloadMetadata(locale: Locale) {
 
 const DISCORD = site.links.discord ?? "https://discord.gg/open77";
 
-const LAUNCHER_VERSION = "0.2.30";
+const LAUNCHER_VERSION = "0.2.31";
 const LAUNCHER_BASE = `https://cdn.open77.dev/launcher-rune/${LAUNCHER_VERSION}`;
 const WINDOWS_FILE = `OPEN77-Setup-${LAUNCHER_VERSION}-x64.exe`;
 const release: LauncherRelease = {
   version: LAUNCHER_VERSION,
   url: `${LAUNCHER_BASE}/${WINDOWS_FILE}`,
   fileName: WINDOWS_FILE,
-  sha256: "40b11b473f3b34baef8013b122a966f1db3fff04c11703b0b1c95230884abeb0",
-  sizeBytes: 20135714,
-  publishedAtUtc: "2026-12-11T13:28:27Z",
+  sha256: "8b41e3cdc17a5a38e9e3e1115f6488e69ded26fafaeb71d2ace62ac167984916",
+  sizeBytes: 20136141,
+  publishedAtUtc: "2026-12-12T21:15:24Z",
 };
 
 const JOB_ICONS = [shield01, checkmarkCircle02, download02, layers01, play];
